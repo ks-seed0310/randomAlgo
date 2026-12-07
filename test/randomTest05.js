@@ -283,15 +283,37 @@ class Random2{
         st.v8^=d[7]??((((((~(performance?.memory?.usedJSHeapSize??0))+performance.now())^0xaaaaaaaa))>>>8)^crypto.getRandomValues(new Uint16Array(1))[0]^(((~performance.now())&0xFFFF)<<24))>>>0
     }
 }
+// ※ここに Random2 クラス（および必要な依存クラス）を定義または import してください
+
 const r = new Random2();
-const CHUNK_SIZE = 32768;
-const buf=Buffer.alloc(4);
+const CHUNK_SIZE = 32768; // 32768個 × 4バイト = 128KB 単位でまとめて送信
+const arr = new Uint32Array(CHUNK_SIZE);
+const buf = Buffer.from(arr.buffer); // arr と同じメモリ領域を共有（コピー不要で超高速）
+
 function runLoop() {
-  for (let i = 0; i < CHUNK_SIZE; i++) {
-    buf.writeUInt32BE(r.random1(), 0);
-    process.stdout.write(buf);
-  }
-  setImmediate(runLoop);
+    let canContinue = true;
+
+    while (canContinue) {
+        // 1. 配列いっぱいに乱数を生成して詰める
+        for (let i = 0; i < CHUNK_SIZE; i++) {
+            arr[i] = r.random1();
+        }
+        // 2. 128KB分をまとめて標準出力へ書き込む（満杯なら false が返る）
+        canContinue = process.stdout.write(buf);
+    }
+
+    // パイプが一時的に満杯になったら、空きが出る（drain）まで待機してから再開
+    process.stdout.once('drain', runLoop);
 }
-runLoop();
+
+// dieharder が全テストを終えてパイプを閉じたときの終了処理
+process.stdout.on('error', (err) => {
+    if (err.code === 'EPIPE' || err.code === 'EINVAL') {
+        process.exit(0);
+    }
+    throw err;
+});
+
 process.on('SIGPIPE', () => process.exit(0));
+
+runLoop();
