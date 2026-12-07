@@ -253,11 +253,21 @@ class Random2{
         g32^=(nv1>>>5)^(nv2>>>7)^(nv3>>>11)^(nv4>>>13)^(nv5>>>17)^(nv6>>>19)^(nv7>>>23)^(nv8>>>29)
         g32^=sy(nv1,nv5)^sy(nv2,nv6)^sy(nv3,nv7)^sy(nv4,nv8)
         g32^=im(nv1+nv2+nv3+nv4+nv5+nv6+nv7+nv8,nv1^nv2^nv3^nv4^nv5^nv6^nv7^nv8)>>>13
-        g32^=cs(g32,(nv1+nv2+nv3+nv4+nv5+nv6+nv7+nv8)&0x0f)
+        g32^=cs(nv1+nv2+nv3+nv4+nv5+nv6+nv7+nv8,g32&0x0f)
         g32^=g32>>>23
+        g32^=g32<<11
         g32^=g32>>>13
-        g32^=0xcbbb9d5d^0x629a292a^0x9159015a^0x152fecd8
-        g32^=im(nv1,nv2)^im(nv2,nv1)^im(nv3,nv4)^im(nv4,nv3)^im(nv5,nv6)^im(nv6,nv5)^im(nv7,nv8)^im(nv8,nv7)
+        g32^=g32<<19
+        g32^=0xcbbb9d5d
+        g32^=im(nv1,0x629a292a)^im(nv2,0x9159015a)^im(nv3,0x152fecd8)^im(nv4,0x67332667)^im(nv5,0x8eb44a87)^im(nv6,0xdb0c2e0d)^im(nv7,0x47b5481d)^im(nv8,0xae5f9156)
+        g32^=g32>>>31
+        g32^=g32<<2
+        g32^=g32>>>23
+        g32^=g32<<5
+        g32^=g32>>>17
+        g32^=g32<<11
+        g32^=g32>>>11
+        g32^=g32<<17
         return g32>>>0
     }
     seedUpdate(){
