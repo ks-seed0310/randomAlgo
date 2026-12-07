@@ -1,0 +1,24 @@
+name: Chaos Random Number Test
+
+on:
+  workflow_dispatch: # 手動でボタンを押したときだけ実行
+
+jobs:
+  run-dieharder:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. あなたの書いたプログラムコードを読み込む
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Linux環境にdieharderをインストールする
+      - name: Install Dieharder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dieharder
+
+      # 3. 自作の乱数をパイプで流し込んでテスト実行！
+      - name: Run Dieharder Test
+        run: |
+          node test/randomTest05.js | dieharder -g 200 -a
