@@ -1,4 +1,4 @@
-name: Chaos Random Number Test
+name: Chaos Random Number Test 2
 
 on:
   workflow_dispatch: # 手動で「Run workflow」ボタンを押したときだけ実行
