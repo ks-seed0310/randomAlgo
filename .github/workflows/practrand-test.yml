@@ -19,4 +19,4 @@ jobs:
           
       - name: Run PractRand (up to 32GB)
         run: |
-          node test/randomTest05.js | RNG_test stdin32 -tlmax 32GB
+          node test/randomTest06.js | RNG_test stdin32 -tlmax 32GB
