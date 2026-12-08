@@ -1,0 +1,23 @@
+name: PractRand Benchmark
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-practrand:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build PractRand
+        run: |
+          wget -q https://sourceforge.net/projects/pracrand/files/PractRand_0.94.zip/download -O PractRand.zip
+          unzip -q PractRand.zip -d PractRand
+          cd PractRand
+          g++ -std=c++14 -O3 src/*.cpp src/RNGs/*.cpp src/RNGs/other/*.cpp -Iinclude -pthread -o RNG_test
+          sudo mv RNG_test /usr/local/bin/
+
+      - name: Run PractRand (up to 32GB)
+        run: |
+          node test/randomTest05.js | RNG_test stdin32 -tlmax 32GB
