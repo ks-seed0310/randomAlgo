@@ -14,9 +14,9 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/MartyMacGyver/PractRand.git
           cd PractRand
-          g++ -std=c++14 -O3 src/*.cpp src/RNGs/*.cpp src/RNGs/other/*.cpp -Iinclude -pthread -o RNG_test
+          g++ -std=c++14 -O3 tools/RNG_test.cpp src/*.cpp src/RNGs/*.cpp src/RNGs/other/*.cpp -Iinclude -pthread -o RNG_test
           sudo mv RNG_test /usr/local/bin/
-
+          
       - name: Run PractRand (up to 32GB)
         run: |
           node test/randomTest05.js | RNG_test stdin32 -tlmax 32GB
