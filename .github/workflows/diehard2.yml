@@ -18,4 +18,4 @@ jobs:
 
       - name: Run Dieharder Test
         run: |
-          node test/randomTest05.js | dieharder -g 200 -a
+          node test/randomTest06.js | dieharder -g 200 -a
